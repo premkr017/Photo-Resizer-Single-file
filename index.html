@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Photo Resizer — Simple</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Photo Resizer — Simple</h1>
+        <p class="lead">Upload karo, width/height set karo, resize karo aur download le lo — sab client-side (aapka photo aapke browser mein hi rahega).</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="uploader" id="dropzone">
+          <p class="muted">Kisi photo ko drag & drop karo ya</p>
+          <label class="btn" for="fileInput" id="chooseBtn">Choose Photo</label>
+          <input type="file" accept="image/*" id="fileInput">
+          <p class="muted" style="margin-top:8px;font-size:13px">Supported: JPG, PNG, WEBP. Max file size depending on browser.</p>
+        </div>
+
+        <div class="preview" style="margin-top:12px">
+          <img id="previewImg" alt="Preview" src="" style="display:none">
+          <canvas id="canvas" style="display:none"></canvas>
+
+          <div class="controls">
+            <div>
+              <label class="small">Width (px)</label>
+              <input type="number" id="widthInput" min="1" placeholder="Width">
+            </div>
+            <div>
+              <label class="small">Height (px)</label>
+              <input type="number" id="heightInput" min="1" placeholder="Height">
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:8px">
+            <input type="checkbox" id="keepAspect" checked>
+            <label for="keepAspect" class="small">Maintain aspect ratio</label>
+          </div>
+
+          <div class="row" style="margin-top:8px">
+            <label class="small" style="width:110px">Scale (%)</label>
+            <input type="range" id="scaleRange" min="1" max="200" value="100">
+            <div class="small" id="scaleVal">100%</div>
+          </div>
+
+          <div class="row" style="margin-top:8px">
+            <label class="small" style="width:110px">Format</label>
+            <select id="formatSelect">
+              <option value="image/jpeg">JPG (good for photos)</option>
+              <option value="image/png">PNG (lossless)</option>
+              <option value="image/webp">WEBP (smaller)</option>
+            </select>
+          </div>
+
+          <div class="row" style="margin-top:8px">
+            <label class="small" style="width:110px">Quality</label>
+            <input type="range" id="qualityRange" min="10" max="100" value="90">
+            <div class="small" id="qualityVal">90</div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="resizeBtn">Resize & Download</button>
+            <button class="btn" id="resetBtn" style="background:transparent;color:var(--accent);border:1px solid rgba(255,255,255,0.06)">Reset</button>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Original / Result</h3>
+        <p class="muted">Preview area — resized image automatically appears as download when you click "Resize & Download".</p>
+        <div style="margin-top:12px">
+          <div class="muted">Original:</div>
+          <div id="metaOriginal" class="muted">No image</div>
+          <hr style="opacity:0.06">
+          <div class="muted">Resized:</div>
+          <div id="metaResized" class="muted">No result yet</div>
+        </div>
+        <footer>
+          <div class="muted">Tip: "Maintain aspect ratio" checked rehne par height/width automatic adjust hoga. Sab kuch browser me hota hai — photo server pe nahi jata.</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
